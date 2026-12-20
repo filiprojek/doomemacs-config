@@ -73,3 +73,22 @@
 ;;
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
+
+(with-eval-after-load 'treemacs
+  (treemacs-follow-mode t))
+
+(defun my/emmet-tab-or-indent ()
+  "Expand emmet snippet if possible, otherwise run standard TAB behavior."
+  (interactive)
+  (or (emmet-expand-line nil)
+      (indent-for-tab-command)))
+
+(after! emmet-mode
+  (map! :map emmet-mode-keymap
+        :i "TAB" #'my/emmet-tab-or-indent
+        :i "<tab>" #'my/emmet-tab-or-indent))
+
+;; Open work log - org - using SPC o l
+(map! :leader
+      :desc "Open Work Log"
+      "o l" (lambda () (interactive) (find-file "~/notes/kdejsemskoncil.org")))
