@@ -1,0 +1,42 @@
+#+title: Doom Emacs config
+
+Packages needed by the modules enabled in =init.el=, on Void Linux.
+
+* Base
+#+begin_src sh
+sudo xbps-install -S emacs-pgtk git ripgrep fd \
+  nerd-fonts-symbols-ttf font-firacode font-fira-ttf \
+  cmake make gcc libtool
+#+end_src
+
+- =emacs-pgtk= is the Wayland build. On X11, use =emacs-gtk3= instead. The plain
+  =emacs= package is terminal-only, so the =ligatures= module won't work with it.
+- =font-firacode= and =font-fira-ttf= are the fonts set in =config.el=. If either
+  is missing, GUI Emacs starts without its theme and modeline.
+- =cmake=, =make=, =gcc= and =libtool= are for compiling =vterm=.
+
+* Languages and tools
+#+begin_src sh
+sudo xbps-install -S ansible docker docker-compose nodejs pandoc shellcheck \
+  php composer tidy5 rust cargo rust-analyzer \
+  python3-pytest python3-isort python3-pipenv \
+  pyright bash-language-server yaml-language-server
+#+end_src
+
+- =pandoc= is for Markdown preview, =tidy5= for HTML formatting.
+
+* Not in xbps
+Dockerfile language server, CSS linting and JS/CSS/HTML formatting:
+
+#+begin_src sh
+npm install -g --prefix ~/.local \
+  dockerfile-language-server-nodejs stylelint js-beautify
+#+end_src
+
+=~/.local/bin= must be in =PATH=.
+
+* Apply
+#+begin_src sh
+doom sync
+doom doctor
+#+end_src
