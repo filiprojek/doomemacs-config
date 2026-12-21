@@ -92,3 +92,22 @@
 (map! :leader
       :desc "Open Work Log"
       "o l" (lambda () (interactive) (find-file "~/notes/kdejsemskoncil.org")))
+
+;; Email (mu4e). The account (address, folders, signature) is set in private.el,
+;; which git ignores. Missing on a machine without email: that's fine.
+(load! "private" doom-user-dir t)
+
+(after! mu4e
+  ;; Send through msmtp, which picks the account from the From address and
+  ;; reads the password from pass.
+  (setq sendmail-program (executable-find "msmtp")
+        send-mail-function #'sendmail-send-it
+        message-send-mail-function #'message-send-mail-with-sendmail
+        message-sendmail-f-is-evil t
+        message-sendmail-extra-arguments '("--read-envelope-from")
+        ;; Fetch new mail every 5 minutes while mu4e is running.
+        mu4e-update-interval 300
+        ;; By default "d" also flags the message as deleted, so mbsync would
+        ;; erase it from the server on the next sync. Only move it to Trash.
+        ;; "D" still deletes for good.
+        mu4e-trash-without-flag t))

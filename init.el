@@ -184,7 +184,7 @@
        ;;zig               ; C, but simpler
 
        :email
-       ;;(mu4e +org +gmail)
+       (mu4e +mbsync)    ; account details in private.el, see README.org
        ;;notmuch
        ;;(wanderlust +gmail)
 
